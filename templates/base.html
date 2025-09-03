@@ -1,0 +1,957 @@
+<!-- templates/lims_template.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LIMS Configurator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f8f9fa; font-family: 'Roboto', sans-serif; }
+    .container-card { background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-top: 2rem; }
+    .subtest-card { background: #e9ecef; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; display: flex; gap: 1rem; align-items: center; }
+    .remove-btn { background: #dc3545; color: #fff; border: none; border-radius: 6px; padding: 0.5rem 0.75rem; }
+    .remove-btn:hover { background: #c82333; }
+    .log { background: #212529; color: #f8f9fa; padding: 1rem; border-radius: 8px; font-family: monospace; white-space: pre-wrap; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="container-card">
+
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">Header (Libellé):</label>
+        <input type="text" class="form-control" name="header" required>
+      </div>
+
+      <label class="form-label">Subtests:</label>
+      <div id="subtests-container"></div>
+      <button type="button" class="btn btn-primary mb-3" onclick="addSubtestCard()">+ Add Subtest</button>
+
+      <div class="mb-3">
+        <label class="form-label">Discipline:</label>
+        <select class="form-select" name="discipline">
+            <option >&lt;&lt; Non défini &gt;&gt;</option>
+							<option >Biochimie</option>
+            <option >Chimie Urinaire</option>
+            <option >Hématologie</option>
+            <option >Hémostase</option>
+            <option >Microbiologie</option>
+            <option >Sérologie infectieuse</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Groupe parent:</label>
+          <select class="form-select" name="groupe_parent">
+
+                      <option >&lt;&lt; Non défini &gt;&gt;</option>
+                          <option >ACABO - TITRAGE DES ANTICORPS ANTI-ABO</option>
+            <option >ACAN - RECHERCHE D'ANTICORPS ANTI-NUCLÉAIRES</option>
+            <option "70">ACAP - ANTICORPS ANTI-PEAU</option>
+            <option "358">ACC - RECHERCHE D'UN ANTI-COAGULANT &nbsp;DE &nbsp;TYPE &nbsp;LUPIQUE</option>
+            <option "359">ACC_1 - Dépistage d'un allongement en céphaline sensibilisée (PTT-LA)</option>
+            <option "360">ACC_2 - Dépistage d'un effet inhibiteur</option>
+            <option "361">ACC_3 - En temps de venin de vipère Russel dilué (DRVVT screen)</option>
+            <option "362">ACC_4 - Confirmation sur milieu dRVV enrichi en phospholipides (LA2)</option>
+            <option "644">ACC_5 - Test de mélange</option>
+            <option "643">ACC-CCL - </option>
+            <option "62">ACDNA - RECHERCHE D'ANTICORPS ANTI-DNA NATIFS</option>
+            <option "63">ACDNAB - ANTICORPS ANTI-DNA NATIF DOT BLOT</option>
+            <option "65">ACECT - ANTICORPS ANTI-ANTIGÈNES NUCLÉAIRES SOLUBLES</option>
+            <option "66">ACENA - ANTICORPS ANTI-ANTIGENES NUCLEAIRES SOLUBLES</option>
+            <option "75">ACENT - ANTICORPS ANTI CENTROMÈRE</option>
+            <option "214">ACHBCM - AC ANTI HBC IGM</option>
+            <option "212">ACHBE - AC ANTI HBE</option>
+            <option "635">ACHLA - DEPISTAGE DES ANTICORPS ANTI-HLA DE CLASSE I ET CLASSE II</option>
+            <option "67">ACMIT2 - ANTICORPS ANTI MITOCHONDRIES M2</option>
+            <option "72">ACMST - ANTICORPS ANTI-MUSCLE STRIÉ</option>
+            <option "363">ACNEUR - 
+            ANTICORPS ONCO-NEURONAUX</option>
+            <option "364">ACNEUR1 - ANTICORPS &nbsp;ANTI-Yo (anti-cellules de Purkinje PCA-1) (IFI)</option>
+            <option "365">ACNEUR2 - ANTICORPS ANTI-Hu (IFI)</option>
+            <option "366">ACNEUR3 - ANTICORPS ANTI-Ri (IFI)</option>
+            <option "367">ACNEUR4 - ANTICORPS ANTI-AMPHIPHYSINE (Immunodot)</option>
+            <option "368">ACNEUR5 - ANTICORPS ANTI-Ma2 (PNMA2, Ma2/Ta) (Immunodot)</option>
+            <option "369">ACNEUR6 - ANTICORPS ANTI-CV2 (CRMP5) (Immunodot)</option>
+            <option "61">ACNUC - ANTICORPS ANTI-NUCLÉOSOMES</option>
+            <option "69">ACPG - ANTICORPS ANTI CELLULES PARIETALES</option>
+            <option "353">ACPHOS - SYNDROME DES ANTI-PHOSPHOLIPIDES</option>
+            <option "384">ACRY - ANTIGÈNE CIRCULANT CRYPTOCOCCIQUE</option>
+            <option "595">ACSNC - AUTO-ANTICORPS ASSOCIES AU SYSTÈME NERVEUX</option>
+            <option "57">ACTHYR - ANTICORPS ANTI-THYROIDIENS</option>
+            <option "114">ADDIS - 
+            COMPTE D'ADDIS (HLM)</option>
+            <option "196">ADDIS_DEBI - DÉBIT</option>
+            <option "420">ADENOG - ADENOGRAMME</option>
+            <option "459">AI - 
+            AUTO-IMMUNITE</option>
+            <option "590">AIS - 
+            AUTO-IMMUNITE</option>
+            <option "386">ALCRY - RECHERCHE DE CRYPTOCOCCUS A L'ENCRE DE CHINE</option>
+            <option "412">ALIM220 - BILAN D’INTOLÉRANCE ALIMENTAIRE (220+ Aliments)</option>
+            <option "411">ALIM50 - BILAN D'INTOLÉRANCE ALIMENTAIRE (50 Aliments)</option>
+            <option "460">ALLERG - 
+            ALLERGOLOGIE</option>
+            <option "611">ANAPH - SUIVI DU CHOC ANAPHYLACTIQUE</option>
+            <option "60">ANCA - ANTICORPS ANTI-CYTOPLASME DES&nbsp;POLYNUCLÉAIRES&nbsp;(ANCA)</option>
+            <option "580">ANNUL - </option>
+            <option "280">ASCA_A - AC ANTI-SACCHAROMYCES CEREVISAE</option>
+            <option "279">ASCA_G - AC ANTI-SACCHAROMYCES CERVISIAE IgG</option>
+            <option "466">ASPER - DIAGNOSTIC DES INFECTIONS A ASPERGILLUS</option>
+            <option "309">ASPER - SEROLOGIE DES INFECTIONS A ASPERGILLUS (dépistage)</option>
+            <option "107">ASPI - EXAMEN CYTO-BACTÉRIOLOGIQUE D'UNE ASPIRATION ENDO-TRACHÉALE</option>
+            <option "188">ASPI_CULT - CULTURES</option>
+            <option "271">AT3 - DOSAGE FONCTIONNEL DE L'ANTITHROMBINE</option>
+            <option "137">ATB - 
+            ANTIBIOGRAMME</option>
+            <option "292">ATB2 - 
+            ANTIBIOGRAMME (2)</option>
+            <option "317">ATB3 - 
+            ANTIBIOGRAMME (3)</option>
+            <option "336">ATB4 - ANTIBIOGRAMME</option>
+            <option "175">ATB_A -  AMINOSIDES  </option>
+            <option "301">ATB_A2 -  AMINOSIDES  </option>
+            <option "326">ATB_A3 -  AMINOSIDES  </option>
+            <option "346">ATB_A4 -  AMINOSIDES  </option>
+            <option "171">ATB_AP - AMIDINOPÉNICILLINES </option>
+            <option "297">ATB_AP2 - AMIDINOPÉNICILLINES </option>
+            <option "322">ATB_AP3 - AMIDINOPÉNICILLINES </option>
+            <option "342">ATB_AP4 - AMIDINOPÉNICILLINES </option>
+            <option "172">ATB_C1 - CÉPHALOSPORINES I </option>
+            <option "298">ATB_C12 - CÉPHALOSPORINES I </option>
+            <option "323">ATB_C13 - CÉPHALOSPORINES I </option>
+            <option "343">ATB_C14 - CÉPHALOSPORINES I </option>
+            <option "173">ATB_C2 -  CÉPHALOSPORINES II </option>
+            <option "299">ATB_C22 -  CÉPHALOSPORINES II </option>
+            <option "324">ATB_C23 -  CÉPHALOSPORINES II </option>
+            <option "344">ATB_C24 -  CÉPHALOSPORINES II </option>
+            <option "174">ATB_C3 - CÉPHALOSPORINES III et IV</option>
+            <option "300">ATB_C32 - CÉPHALOSPORINES III ET IV</option>
+            <option "325">ATB_C33 - CÉPHALOSPORINES III et IV</option>
+            <option "345">ATB_C34 - CÉPHALOSPORINES III et IV</option>
+            <option "606">ATBCOP - ANTIBIOGRAMME</option>
+            <option "603">ATBCR - ANTIBIOGRAMME</option>
+            <option "181">ATB_D -  DIVERS  </option>
+            <option "307">ATB_D2 -  DIVERS  </option>
+            <option "332">ATB_D3 -  DIVERS  </option>
+            <option "352">ATB_D4 -  DIVERS  </option>
+            <option "605">ATBDIV - ANTIBIOGRAMME</option>
+            <option "257">ATB-GERM - </option>
+            <option "293">ATB-GERM2 - </option>
+            <option "318">ATB-GERM3 - </option>
+            <option "337">ATB-GERM4 - </option>
+            <option "405">ATB_GP - GLYCOPEPTIDES</option>
+            <option "636">ATB_GP2 - GLYCOPEPTIDES</option>
+            <option "637">ATB_GP3 - GLYCOPEPTIDES</option>
+            <option "639">ATB_GP4 - GLYCOPEPTIDES</option>
+            <option "177">ATB_MA -  MACROLIDES ET APPARENTES</option>
+            <option "303">ATB_MA2 -  MACROLIDES ET APPARENTES</option>
+            <option "328">ATB_MA3 -  MACROLIDES ET APPARENTES</option>
+            <option "348">ATB_MA4 -  MACROLIDES ET APPARENTES</option>
+            <option "168">ATB_P - PÉNICILLINES  </option>
+            <option "295">ATB_P2 - PÉNICILLINES  </option>
+            <option "320">ATB_P3 - PÉNICILLINES  </option>
+            <option "340">ATB_P4 - PÉNICILLINES  </option>
+            <option "604">ATBPC - ANTIBIOGRAMME</option>
+            <option "170">ATB_PH - PÉNICILLINES HÉMISYNTHÉTIQUES</option>
+            <option "296">ATB_PH2 - PÉNICILLINES HÉMISYNTHÉTIQUES</option>
+            <option "321">ATB_PH3 - PÉNICILLINES HÉMISYNTHÉTIQUES</option>
+            <option "341">ATB_PH4 - PÉNICILLINES HÉMISYNTHÉTIQUES</option>
+            <option "178">ATB_PHEN -  PHÉNICOLES  </option>
+            <option "304">ATB_PHEN2 -  PHÉNICOLES  </option>
+            <option "329">ATB_PHEN3 -  PHÉNICOLES  </option>
+            <option "349">ATB_PHEN4 -  PHÉNICOLES  </option>
+            <option "169">ATB_PM - PÉNICILLINES M  </option>
+            <option "294">ATB_PM2 - PÉNICILLINES M  </option>
+            <option "319">ATB_PM3 - PÉNICILLINES M  </option>
+            <option "339">ATB_PM4 - PÉNICILLINES M  </option>
+            <option "602">ATBPU - ANTIBIOGRAMME</option>
+            <option "607">ATBPUS - ANTIBIOGRAMME</option>
+            <option "600">ATBPV - ANTIBIOGRAMME</option>
+            <option "176">ATB_Q -  QUINOLONES  </option>
+            <option "302">ATB_Q2 -  QUINOLONES  </option>
+            <option "327">ATB_Q3 -  QUINOLONES  </option>
+            <option "347">ATB_Q4 -  QUINOLONES  </option>
+            <option "180">ATB_SUL -  SULFAMIDES  </option>
+            <option "306">ATB_SUL2 -  SULFAMIDES  </option>
+            <option "331">ATB_SUL3 -  SULFAMIDES  </option>
+            <option "351">ATB_SUL4 -  SULFAMIDES  </option>
+            <option "179">ATB_TT -  TÉTRACYCLINES  </option>
+            <option "305">ATB_TT2 -  TÉTRACYCLINES  </option>
+            <option "330">ATB_TT3 -  TÉTRACYCLINES  </option>
+            <option "350">ATB_TT4 -  TÉTRACYCLINES  </option>
+            <option "599">ATBU - 
+            ANTIBIOGRAMME</option>
+            <option "601">ATBUC - ANTIBIOGRAMME</option>
+            <option "385">AUCRY - ANTIGÈNE CRYPTOCOCCIQUE URINAIRE</option>
+            <option "470">AUTOIMM - &lt;br&gt;</option>
+            <option "101">BACT - 
+            BACTERIOLOGIE</option>
+            <option "117">BACTE - 
+            EXAMEN BACTÉRIOLOGIQUE D'UN PRÉLÉVEMENT DIVERS</option>
+            <option "118">BACTE2 - 
+            BACTÉRIOLOGIE D'UN PRÉLÉVEMENT DIVERS</option>
+            <option "199">BACTE2_CULT - CULTURES</option>
+            <option "622">BACTE3 - BACTÉRIOLOGIE D'UN PRÉLÉVEMENT DIVERS</option>
+            <option "625">BACTE3_CULT - CULTURES</option>
+            <option "198">BACTE_CULT - CULTURES</option>
+            <option "375">BANDU - EXAMEN SUR BANDELETTES URINAIRES</option>
+            <option "422">BCR - 
+            RECHERCHE DU TRANSCRIT DE FUSION BCR-ABL1 p210</option>
+            <option "276">BHCG - BÊTA HCG TOTALE</option>
+            <option "475">BHEP - BILAN HÉPATIQUE</option>
+            <option "381">BILANLAM - BILAN MOLÉCULAIRE LAM</option>
+            <option "515">Bilan rénal - Bilan rénal</option>
+            <option "476">BILLIP - BILAN LIPIDIQUE</option>
+            <option "1">BIOCH - &lt;br&gt;</option>
+            <option "556">BIOCHNEO - BIOCHIMIE NEONATALE</option>
+            <option "482">BIOCHSP - 
+            BIOCHIMIE SPECIALISEE</option>
+            <option "251">BIOLOGIE MOLECULAIRE - </option>
+            <option "442">BIOMOL - BIOLOGIE MOLECULAIRE</option>
+            <option "374">BIOPSIE - </option>
+            <option "138">BK - RECHERCHE DE MYCOBACTÉRIES (B.K.)</option>
+            <option "139">BK1 - RECHERCHE DE MYCOBACTÉRIES B.K. (1ER JOUR)</option>
+            <option "598">BK1_CULT - RECHERCHE DE BAAR PAR CULTURE</option>
+            <option "597">BK1_ED - RECHERCHE DE BAAR A L'EXAMEN DIRECT</option>
+            <option "140">BK2 - RECHERCHE DE MYCOBACTÉRIES B.K. (2ÈME JOUR)</option>
+            <option "141">BK3 - RECHERCHE DE MYCOBACTÉRIES B.K. (3ÈME JOUR)</option>
+            <option "146">BKATB - ANTIBIOGRAMME BK (DÉTAILS À FOURNIR)</option>
+            <option "142">BKC - RECHERCHE DE MYCOBACTÉRIES B.K. + CULTURE</option>
+            <option "596">BKC1 - RECHERCHE DE MYCOBACTÉRIES B.K. + CULTURE (1e JOUR)</option>
+            <option "143">BKC1d - RECHERCHE DE MYCOBACTÉRIES B.K. + CULTURE (IER JOUR)</option>
+            <option "144">BKC2 - RECHERCHE DE MYCOBACTÉRIES B.K. + CULTURE (2ÈME JOUR)</option>
+            <option "145">BKC3 - RECHERCHE DE MYCOBACTÉRIES B.K. + CULTURE (3ÈME JOUR)</option>
+            <option "514">BK_CULT - RECHERCHE DE BAAR PAR CULTURE</option>
+            <option "527">BK_CULT2 - RECHERCHE DE BAAR PAR CULTURE</option>
+            <option "529">BK_CULT3 - RECHERCHE DE BAAR PAR CULTURE</option>
+            <option "513">BK_ED - RECHERCHE DE BAAR A L'EXAMEN DIRECT</option>
+            <option "526">BK_ED2 - RECHERCHE DE BAAR A L'EXAMEN DIRECT</option>
+            <option "528">BK_ED3 - RECHERCHE DE BAAR A L'EXAMEN DIRECT</option>
+            <option "383">BKPCR - 
+            DÉTECTION DE L'ADN DE MYCOBACTERIUM TUBERCULOSIS PAR PCR</option>
+            <option "497">BMR - 
+            RECHERCHE DE&nbsp;BACTÉRIES&nbsp;MULTIRÉSISTANTES&nbsp;</option>
+            <option "52">BW - SÉROLOGIE DE LA SYPHILIS (BW QUALITATIF)</option>
+            <option "53">BWQ - TEST NON TRPONEMIQUE (VDRL QUANTITATIF)</option>
+            <option "54">BWQD - BW QUANTITATIF LIQUIDE DIVERS</option>
+            <option "55">BWQD2 - BW QUANTITATIF LIQUIDE DIVERS 2</option>
+            <option "13">CALCER - ANALYSE D'UN CALCUL</option>
+            <option "12">CALCU2 - ANALYSE CHIMIQUE D'UN CALCUL URINAIRE</option>
+            <option "11">CALCUL - ANALYSE CHIMIQUE D'UN CALCUL URINAIRE</option>
+            <option "394">CARBAR - Recherche de résistance aux Carbapénèmes</option>
+            <option "378">CARBOX - CARBOXYHEMOGLOBINE</option>
+            <option "617">CARBR - RESISTANCE AUX CARBAPENEMASES</option>
+            <option "557">CARCONS - 
+            CARYOTYPE CONSTITUTIONNEL POST-NATAL - SANGUIN</option>
+            <option "408">CARONC - 
+            CARYOTYPE ONCO-HEMATOLOGIQUE</option>
+            <option "16">CAT - CATÉCHOLAMINES SANGUINES</option>
+            <option "15">CATU - CATÉCHOLAMINES URINAIRES</option>
+            <option "654">CBCLR2 - 
+            (Examen cytologique) EXAMEN CYTOLOGIQUE&nbsp;</option>
+            <option "105">CBCR - 
+            EXAMEN CYTO-BACTÉRIOLOGIQUE D'UN&nbsp;PRÉLÈVEMENT&nbsp;RESPIRATOIRE</option>
+            <option "504">CBCR2 - 
+            EXAMEN CYTO-BACTÉRIOLOGIQUE D'UN&nbsp;PRÉLÈVEMENT&nbsp;RESPIRATOIRE</option>
+            <option "507">CBCR2_CULT - CULTURES</option>
+            <option "505">CBCR2_MACRO - EXAMEN MACROSCOPIQUE</option>
+            <option "506">CBCR2_MICRO - EXAMEN MICROSCOPIQUE</option>
+            <option "187">CBCR_CULT - CULTURES</option>
+            <option "481">CBCR_MACRO - EXAMEN MACROSCOPIQUE</option>
+            <option "480">CBCR_MICRO - EXAMEN MICROSCOPIQUE</option>
+            <option "103">CBLAR - 
+            EXAMEN CYTO-BACTÉRIOLOGIQUE DU LIQUIDE ARTICULAIRE</option>
+            <option "183">CBLAR_CULTURE - CULTURES</option>
+            <option "164">CBLCR - EXAMEN &nbsp;DU LIQUIDE CÉPHALO-RACHIDIEN</option>
+            <option "236">CBLCR_ - EXAMEN CYTOBACTERIOLOGIQUE DU LIQUIDE CEPHALORACHIDIEN</option>
+            <option "653">CBLCR1 - Examen Macroscopique</option>
+            <option "184">CBLCR_BIOCH - EXAMEN BIOCHIMIQUE</option>
+            <option "186">CBLCR_CULT - EXAMEN BACTERIOLOGIQUE</option>
+            <option "185">CBLCR_CYTO - EXAMEN CYTOLOGIQUE</option>
+            <option "650">CBLCR-Examen Macroscopique - EXAMEN&nbsp; MACROSCOPIQUE&nbsp;</option>
+            <option "652">CBLCR-Examen Macroscopique - EXAMEN MACROSCOPIQUE&nbsp;</option>
+            <option "104">CBPL - 
+            CYTO-BACTÉRIOLOGIE DU LIQUIDE PLEURAL</option>
+            <option "119">CBU - 
+            EXAMEN CYTO-BACTÉRIOLOGIQUE DES URINES</option>
+            <option "291">CBU_BACT - CULTURE</option>
+            <option "427">CBU_BACT_C - CULTURE</option>
+            <option "423">CBU_C - 
+            EXAMEN CYTO-BACTÉRIOLOGIQUE DES URINES DE CONTRÔLE</option>
+            <option "289">CBU_CHIMI - EXAMEN CHIMIQUE</option>
+            <option "425">CBU_CHIMI_C - EXAMEN CHIMIQUE</option>
+            <option "290">CBU_CYTO - EXAMEN CYTOLOGIQUE</option>
+            <option "426">CBU_CYTO_C - EXAMEN CYTOLOGIQUE</option>
+            <option "288">CBU_MACRO - </option>
+            <option "424">CBU_MACRO_C - &lt;br&gt;</option>
+            <option "165">CCLCR - EXAMEN CYTO-CHIMIE DU LCR</option>
+            <option "58">CCP - AC ANTI PEPTIDE CYCLIQUE CITRULLINÉ (ANTI CCP)</option>
+            <option "530">CD20 - EXPRESSION DU CD20</option>
+            <option "437">CD34 - ENUMERATION DES CELLULES SOUCHES HEMATOPOIETIQUE</option>
+            <option "438">CD34_1 - PREMIER&nbsp;PRÉLÈVEMENT</option>
+            <option "439">CD34_2 - DEUXIÈME&nbsp;PRÉLÈVEMENT</option>
+            <option "609">CD34_3 - TROISIÈME&nbsp;PRÉLÈVEMENT</option>
+            <option "610">CD34_4 - QUATRIÈME&nbsp;PRÉLÈVEMENT</option>
+            <option "241">Cellule souche - CELLULE SOUCHE</option>
+            <option "494">CHARG - VIROLOGIE</option>
+            <option "14">CHILCR - BIOCHIMIE D'UN LIQUIDE CEPHALO-RACHIDIEN</option>
+            <option "2">CHILP - CHIMIE D'UN LIQUIDE DE PONCTION</option>
+            <option "629">CHIM - Analyse STR pour le test dechimérisme</option>
+            <option "216">CHIMIUR - 
+            CHIMIE URINAIRE</option>
+            <option "127">CHLPCR - RECHERCHE DE CHLAMYDIAE ET GONOCOQUES PAR PCR</option>
+            <option "126">CHLPD - RECHERCHE DE CHLAMYDIAE TRACHOMATIS</option>
+            <option "550">CHSG - 
+            BIOCHIMIE SANGUINE</option>
+            <option "335">CHYLO - DOSAGE DES CHYLOMICRONS</option>
+            <option "31">CLAM - CLA MIXTES</option>
+            <option "32">CLAP - CLA PNEUMALLERGÈNES</option>
+            <option "33">CLAT - CLA TROPHALLERGÈNES</option>
+            <option "393">CLOPCR - DIAGNOSTIC MOLECULAIRE DE&nbsp;C. DIFFICILE</option>
+            <option "616">CMI - ANTIBIOGRAMME PAR CONCENTRATION MINIMALE INHIBITRICE (CMI)</option>
+            <option "311">CMVAVI - AVIDITÉ DES IgG ANTI-CMV</option>
+            <option "45">CMVG - SÉROLOGIE DU CYTOMÉGALOVIRUS (CMV)</option>
+            <option "382">CMVPCR - CHARGE VIRALE DU&nbsp;CYTOMÉGALOVIRUS&nbsp;</option>
+            <option "410">COMCAR - 
+            COMMENTAIRE</option>
+            <option "559">COMCARS - COMMENTAIRE</option>
+            <option "562">COMFISH - COMMENTAIRE</option>
+            <option "587">COMFISHPN - 
+            COMMENTAIRE ET CONCLUSION</option>
+            <option "555">COMP - TEST DE COMPATIBILITÉ</option>
+            <option "473">COMPL - PROTÉINES DU COMPLÉMENT</option>
+            <option "246">CONCLUSION - </option>
+            <option "135">COPROC - EXAMEN CYTOBACTÉRIOLOGIQUE DES SELLES</option>
+            <option "206">COPROC_CULT - CULTURES</option>
+            <option "205">COPROC_DIR - COLORATION DE GRAM</option>
+            <option "203">COPROC_MACRO - EXAMEN MACROSCOPIQUE</option>
+            <option "204">COPROC_MICRO - CYTOLOGIE</option>
+            <option "621">COVID - DÉPISTAGE DU COVID-19</option>
+            <option "122">CRIS - RECHERCHE DES CRISTAUX</option>
+            <option "541">CRM - </option>
+            <option "3">CYCLE_GLY - </option>
+            <option "19">CYCORT - </option>
+            <option "255">CYPONC - CYTOLOGIE D'UN LIQUIDE DE PONCTION</option>
+            <option "18">CYPROL - </option>
+            <option "554">CYTOCON - CYTOGÉNÉTIQUE CONSTITUTIONNELLE</option>
+            <option "443">CYTOG - CYTOGENETIQUE</option>
+            <option "407">CYTOGO - 
+            CYTOGÉNÉTIQUE&nbsp;ONCO-HÉMATOLOGIQUE
+            </option>
+            <option "120">CYTOL - CYTOLOGIE D'UN PRÉLÈVEMENT</option>
+            <option "237">CYTOLCR - EXAMEN CYTOLOGIQUE</option>
+            <option "248">CYTOLOGIE - </option>
+            <option "253">D1 - IGE SPÉCIFIQUE D1: DERMATOPHAGOIDES PTERONYSSINUS</option>
+            <option "93">DD - D-DIMERES</option>
+            <option "82">DD - D DIMERES COMPLET</option>
+            <option "647">DERMINF - DIAGNOSTIC MOLÉCULAIRE DES DERMATOMYCOSES</option>
+            <option "508">DIAB - </option>
+            <option "623">DIV3_MACRO - EXAMEN MACROSCOPIQUE</option>
+            <option "624">DIV3_MICRO - EXAMEN MICROSCOPIQUE</option>
+            <option "521">DIV_MACRO - EXAMEN MACROSCOPIQUE</option>
+            <option "522">DIV_MICRO - EXAMEN MICROSCOPIQUE</option>
+            <option "571">DREP - DREPANOCYTOSE</option>
+            <option "151">DROG - DEPISTAGE DES DROGUES DANS LES URINES</option>
+            <option "51">EB - SÉROLOGIE DU VIRUS EPSTEIN-BARR</option>
+            <option "540">EBVPCR - CHARGE VIRALE DU VIRUS DE EPSTEIN-BARR</option>
+            <option "79">ECHI - ECHINOCOCCOSE ALVÉOLAIRE</option>
+            <option "80">ECHIWB - ECHINOCOCCOSE ALVÉOLAIRE IMMUNOBLOT CONF</option>
+            <option "148">ELEC - 
+            ELECTROPHORESE</option>
+            <option "457">ELECT - </option>
+            <option "87">ELEHB - ELECTROPHORÈSE DES HÉMOGLOBINES</option>
+            <option "88">ELEHBC - ELECTROPHORÈSE DES HÉMOGLOBINES CERBA</option>
+            <option "149">ELP - ELECTROPHORÈSE DES PROTÉINES</option>
+            <option "150">ELPLCR - ELECTROPHORÈSE DES PROTEINES DANS LE LCR</option>
+            <option "387">EMPBOM - 
+            EMPREINTE BOM</option>
+            <option "469">ENDO - &lt;br&gt;</option>
+            <option "308">ENZC - ENZYME DE CONVERSION DE L'ANGIOTENSINE</option>
+            <option "85">EOSINO - TAUX DES EOSINOPHILES DANS UN PRÉLÉVEMENT</option>
+            <option "656">ERYTH - ERYTHORCYTAIRES</option>
+            <option "655">EXA_CYTO - EXAMEN CYTOBACTERIOLOGIQUE DU LIQUIDE CEPHALORACHIDIEN</option>
+            <option "651">Examen cytobactériologique du liquide céphalo-rachidien - Examen cytobactériologique du liquide céphalo-rachidien</option>
+            <option "649">Examen cytobactériologique du liquide céphalo-rachidien - Examen cytobactériologique du liquide céphalo-rachidien</option>
+            <option "268">FIB - FIBRINOGENE</option>
+            <option "646">FIBRO - FIBROTEST</option>
+            <option "560">FISHONC - 
+            FISH</option>
+            <option "585">FISHPN - 
+            FISH: Hybridation in situ en fluorescence</option>
+            <option "162">FONG - 
+            ANTIFONGIGRAMME</option>
+            <option "34">FR - </option>
+            <option "266">FROTTIS  - FROTTIS SANGUIN</option>
+            <option "430">FTA - FTA</option>
+            <option "147">GAZ - 
+            GAZOMETRIE</option>
+            <option "379">GBM - </option>
+            <option "552">GENHUM - GENETIQUE MOLECULAIRE CONSTITUTIONNELLE</option>
+            <option "516">GENOT - GÉNOTYPAGE DE L’HÉPATITE C</option>
+            <option "618">GIP - DIAGNOSTIC MOLÉCULAIRE DES INFECTIONS GASTRO-INTESTINALES</option>
+            <option "613">GLUCGH - TEST AU GLUCAGON</option>
+            <option "8">GLUCNU - TEST AU GLUCAGON (GLYCÉMIE-GH)</option>
+            <option "333">GP_T1 - Agglutination</option>
+            <option "334">GP_T2 - Carte Gel</option>
+            <option "94">GS - GROUPAGE SANGUIN</option>
+            <option "221">GS1 - 
+            IMMUNO-HEMATOLOGIE</option>
+            <option "95">GS2 - Deuxième Détermination</option>
+            <option "380">GT21 - 
+            TRISOMIE 21 TEST NON INVASIF SUR ADN CIRCULANT</option>
+            <option "210">HBE - ANTIGÈNE HBE</option>
+            <option "56">HELICO - SÉROLOGIE HELICOBACTER PYLORI</option>
+            <option "81">HEM - 
+            HÉMATOLOGIE&nbsp;</option>
+            <option "593">HEMAT - &lt;span&gt;&amp;nbsp;&lt;/span&gt;</option>
+            <option "445">HEMO - 
+            HEMOSTASE</option>
+            <option "123">HEMO - 
+            HEMOCULTURE PEDIATRIQUE</option>
+            <option "124">HEMO1 - 
+            HEMOCULTURE (1er site)</option>
+            <option "201">HEMO1_AER - HEMOCULTURE AEROBIE</option>
+            <option "418">HEMO1_ANAER - HEMOCULTURE ANAEROBIE</option>
+            <option "125">HEMO2 - 
+            HEMOCULTURE (2 ème site)</option>
+            <option "202">HEMO2_AER - HEMOCULTURE AEROBIE</option>
+            <option "419">HEMO2_ANA - HEMOCULTURE ANAEROBIE</option>
+            <option "572">HEMO3 - 
+            HEMOCULTURE (3e site)</option>
+            <option "573">HEMO3_AER - HEMOCULTURE AEROBIE</option>
+            <option "574">HEMO3_ANA - HEMOCULTURE ANAEROBIE</option>
+            <option "575">HEMO4 - 
+            HEMOCULTURE (4e site)</option>
+            <option "576">HEMO4_AER - HEMOCULTURE AEROBIE</option>
+            <option "577">HEMO4_ANA - HEMOCULTURE ANAEROBIE</option>
+            <option "229">HEMOCF1 - 
+            HEMOCULTURE FONGIQUE</option>
+            <option "615">HEMOCF2 - 
+            HEMOCULTURE FONGIQUE</option>
+            <option "200">HEMO_CULT - </option>
+            <option "581">HEMOP2 - 
+            HEMOCULTURE PEDIATRIQUE (2e site)</option>
+            <option "582">HEMOp3 - 
+            HEMOCULTURE PEDIATRIQUE (3e site)</option>
+            <option "448">HEMOS - &lt;br&gt;</option>
+            <option "461">HEPA - </option>
+            <option "471">HEPAI - DIAGNOSTIC DES HÉPATITES AUTO-IMMUNES</option>
+            <option "4">HGP - HYPERGLYCÉMIE PROVOQUÉE PAR VOIE ORALE</option>
+            <option "546">HISTO - HISTOCOMPATIBILITÉ</option>
+            <option "249">HISTOLOGIE - </option>
+            <option "47">HIV - SÉROLOGIE DU VIH 1 ET 2</option>
+            <option "230">HLAB27 - HLA-B27</option>
+            <option "628">HLA BR - Génotypage HLA Classe I et Classe II</option>
+            <option "417">HLACw - RECHERCHE DE L'ALLELE HLA-Cw6</option>
+            <option "416">HLADQ - RECHERCHE DE L'ALLELE HLA-DQ2/DQ8</option>
+            <option "402">HLADR - EXPRESSION DE L'HLA-DR</option>
+            <option "632">HLA Genotype - Génotype</option>
+            <option "633">HLA sero - Equivalent sérologique</option>
+            <option "17">HORM - 
+            HORMONOLOGIE - ENDOCRINOLOGIE</option>
+            <option "490">HPN - </option>
+            <option "130">HPSEL - RECHERCHE DE HELICOBACTER PYLORI DANS LES SELLES</option>
+            <option "256">HP TEST - TEST RESPIRATOIRE À L'URÉE MARQUÉE AU 13C</option>
+            <option "462">HSV - SÉROLOGIE DES VIRUS DE L'HERPES</option>
+            <option "563">HSVPCR - CHARGE VIRALE DE L'HERPES SIMPLEX VIRUS 1/2</option>
+            <option "429">HTLV - SÉROLOGIE&nbsp;HTLV</option>
+            <option "208">HVA - SÉROLOGIE HÉPATITE VIRALE A</option>
+            <option "269">HVB - SÉROLOGIE HÉPATITE VIRALE B</option>
+            <option "211">HVC - SÉROLOGIE HÉPATITE VIRALE C</option>
+            <option "48">HYDAT - SÉROLOGIE DE L'HYDATIDOSE</option>
+            <option "627">HYG - 
+            ANALYSE MICROBIOLOGIQUE DES SURFACES</option>
+            <option "588">IDENT - IDENTIFICATION D'UNE SOUCHE</option>
+            <option "64">IF_DNA - DOSAGE DES ANTICORPS ANTI-DNA</option>
+            <option "413">IFL - IMMUNOFIXATION DU LCR</option>
+            <option "583">IFPL - Immunofixation d'un liquide de ponction</option>
+            <option "313">IGEA - IgE SPÉCIFIQUES : TROPHALLERGÈNES&nbsp;</option>
+            <option "314">IGEP - IgE SPÉCIFIQUES : PANEL&nbsp;PÉDIATRIQUE&nbsp;</option>
+            <option "312">IGER - IgE&nbsp;SPÉCIFIQUES&nbsp;: PNEUMALLERGÈNES&nbsp;</option>
+            <option "30">IGESP - IgE SPÉCIFIQUES</option>
+            <option "258">IGGSC - SOUS-CLASSES DES IMMUNOGLOBULINES G</option>
+            <option "548">IMCELL - 
+            IMMUNOLOGIE CELLULAIRE</option>
+            <option "549">IMHEM - </option>
+            <option "29">IMMU - 
+            IMMUNOLOGIE - ALLERGOLOGIE</option>
+            <option "436">IMMUNOHISTOCHIMIE - </option>
+            <option "551">INFMOL - BIOLOGIE MOLÉCULAIRE INFECTIEUSE</option>
+            <option "592">INFX - Dosage de l’infliximab et des anticorps anti-infliximab</option>
+            <option "489">IPHEN - IMMUNOPHÉNOTYPAGE DE LA POPULATION BLASTIQUE</option>
+            <option "564">IPHENCCL - </option>
+            <option "535">IPHEN_IG - Immunoglobulines de surface</option>
+            <option "517">IPHEN_IMM - MARQUEURS&nbsp;D’IMMATURITÉ&nbsp;</option>
+            <option "519">IPHEN_LB - MARQUEURS&nbsp;DE LA&nbsp;LIGNÉE&nbsp;B</option>
+            <option "534">IPHEN_LB2 - LYMPHOCYTES B</option>
+            <option "544">IPHEN_LT - MARQUEURS&nbsp;DE LA&nbsp;LIGNÉE&nbsp;T</option>
+            <option "520">IPHEN_LT - MARQUEURS&nbsp;DE LA&nbsp;LIGNÉE&nbsp;T</option>
+            <option "532">IPHEN_LT2 - LYMPHOCYTES T</option>
+            <option "545">IPHEN_LT2 - MARQUEURS&nbsp;DE LA&nbsp;LIGNÉE&nbsp;T</option>
+            <option "536">IPHEN_Lymph - MARQUEURS LYMPHOÏDES B</option>
+            <option "531">IPHEN-LYMPH - IMMUNOPHÉNOTYPAGE LYMPHOCYTAIRE</option>
+            <option "518">IPHEN_MYEL - MARQUEURS&nbsp;DE LA&nbsp;LIGNÉE&nbsp;MYÉLOÏDE&nbsp;</option>
+            <option "533">IPHEN_NK - LYMPHOCYTES NK</option>
+            <option "547">IPHENO - IMMUNOPHENOTYPAGE HEMATOLOGIQUE</option>
+            <option "626">IS - INDICE SERIQUE</option>
+            <option "121">JETI - EXAMEN DU PREMIER JET URINAIRE</option>
+            <option "371">KAPPA - CHAINES LÉGÈRES LIBRES&nbsp;SÉRIQUES&nbsp;</option>
+            <option "157">KOP - PARASITOLOGIE DES SELLES (KOP)</option>
+            <option "158">KOP1 - PARASITOLOGIE DES SELLES (1ER JOUR)</option>
+            <option "159">KOP2 - PARASITOLOGIE DES SELLES (2ÈME JOUR)</option>
+            <option "160">KOP3 - PARASITOLOGIE DES SELLES (3ÈME JOUR)</option>
+            <option "372">LAMBDA - CHAINES LÉGÈRES LIBRES URINAIRES</option>
+            <option "503">LBA_GRA - RECHERCHE DE GRAISSE</option>
+            <option "501">LBA-LEUCO - FORMULE LEUCOCYTAIRE</option>
+            <option "502">LBA_SID - RECHERCHE DE&nbsp;SIDÉROSE&nbsp;</option>
+            <option "390">LEGU - 
+            RECHERCHE ANTIGENE LEGIONELLA DANS LES URINES</option>
+            <option "316">LEPTO - SÉROLOGIE DE LA LEPTOSPIROSE</option>
+            <option "242">LIGNEE ERYTHROBLASTIQUE - LIGNEE ERYTHROBLASTIQUE</option>
+            <option "243">LIGNEE GRANULOCYTAIRE - LIGNEE GRANULOCYTAIRE</option>
+            <option "244">LIGNEE LP - LIGNEE LYMPHO-PLASMOCYTAIRE</option>
+            <option "245">LIGNEE MONOCYTAIRE - LIGNEE MONOCYTAIRE</option>
+            <option "112">LOCAL - 
+            EXAMEN CYTO-BACTÉRIOLOGIQUE D'UN PRÉLÈVEMENT LOCAL</option>
+            <option "113">LOCAL2 - 
+            EXAMEN CYTO-BACTÉRIOLOGIQUE D'UN PRÉLÈVEMENT LOCAL 2</option>
+            <option "195">LOCAL2_CULT - CULTURES</option>
+            <option "194">LOCAL_CULT - CULTURES</option>
+            <option "634">LSA - 
+            ANTICORPS ANTI-HLA DE CLASSE I ET CLASSE II</option>
+            <option "566">LTMEM - II. SOUS-POPULATIONS LYMPHOCYTES T</option>
+            <option "265">LYMPH_B - LYMPHOCYTES B</option>
+            <option "262">LYMPH_CD - LYMPHOCYTES CD3, CD4, CD8</option>
+            <option "263">LYMPH_NK - LYMPHOCYTES NK</option>
+            <option "264">LYMPH_TA - LYMPHOCYTES T ACTIVES</option>
+            <option "523">MAT - 
+            EXAMEN CYTO-BACTÉRIOLOGIQUE D'UN&nbsp;MATÉRIEL&nbsp;</option>
+            <option "525">MAT_CULT - CULTURES</option>
+            <option "524">MAT_MACRO - EXAMEN MACROSCOPIQUE</option>
+            <option "458">MEDOC - 
+            MÉDICAMENTS&nbsp;ET TOXIQUES</option>
+            <option "421">MEDOC_S - DEPISTAGE DES DROGUES DANS LE SANG</option>
+            <option "392">MENPCR - DÉTECTION&nbsp;DES ENTEROVIRUS</option>
+            <option "570">MUCO - MUCOVISCIDOSE</option>
+            <option "468">MYAS - DIAGNOSTIC DE LA MYASTHÉNIE&nbsp;</option>
+            <option "166">MYATB - ANTIBIOGRAMME MYCOPLASME</option>
+            <option "128">MYCO - RECHERCHE DE MYCOPLASMES GÉNITAUX</option>
+            <option "446">MYCO - MYCOLOGIE</option>
+            <option "129">MYCO1 - RECHERCHE DE MYCOPLASMES GÉNITAUX</option>
+            <option "153">MYCOL - EXAMEN MYCOLOGIQUE</option>
+            <option "155">MYCOL1 - PRÉLÉVEMENT MYCOLOGIQUE</option>
+            <option "154">MYCOL2 - EXAMEN MYCOLOGIQUE (2ÈME PRÉLÈVEMENT)</option>
+            <option "156">MYCOL3 - EXAMEN MYCOLOGIQUE (3ÈME PRÉLÈVEMENT)</option>
+            <option "100">MYELO - 
+            MYÉLOGRAMME</option>
+            <option "569">n17OHP - HYPERPLASIE DES SURRENALES</option>
+            <option "648">NFS - NUMÉRATION FORMULE SANGUINE</option>
+            <option "83">NFS2 - NUMÉRATION FORMULE SANGUINE</option>
+            <option "84">NFSC - NUMÉRATION FORMULE SANGUINE</option>
+            <option "641">NFSC_GB - LIGNÉE BLANCHE</option>
+            <option "640">NFSC_GR - LIGNÉE ROUGE</option>
+            <option "642">NFSC_PLA - PLAQUETTES</option>
+            <option "219">NFS_GB - Lignée leucocytaire</option>
+            <option "218">NFS_GR - Lignée érythrocytaire</option>
+            <option "220">NFS_PLA - Lignée plaquettaire</option>
+            <option "542">NOR - DIAGNOSTIC MOLECULAIRE DES INFECTIONS A NOROVIRUS</option>
+            <option "228">NOTCH1 - NOTCH1</option>
+            <option "568">nTSH - HYPOTHYROÏDIE CONGÉNITALE</option>
+            <option "553">ONCOG - BIOLOGIE MOLÉCULAIRE ONCO-HEMATOLOGIQUE</option>
+            <option "5">OSUL - &lt;br&gt;</option>
+            <option "630">P576 - Antibiogramme</option>
+            <option "631">P580 - ANTIBIOGRAMME</option>
+            <option "584">PANB - III. SOUS-POPULATIONS LYMPHOCYTES B</option>
+            <option "152">PARA - 
+            PARASITOLOGIE</option>
+            <option "272">PC - DOSAGE FONCTIONNEL DE LA PROTEINE C</option>
+            <option "608">PCRFLU - 
+            DIAGNOSTIC MOLÉCULAIRE D'UN SYNDROME GRIPPAL</option>
+            <option "399">PCRHBV - CHARGE VIRALE HEPATITE B</option>
+            <option "389">PCRHCV - CHARGE VIRALE HEPATITE C</option>
+            <option "496">PCRHIV - CHARGE VIRALE DU VIH-1</option>
+            <option "645">PCRIST - DIAGNOSTIC MOLÉCULAIRE DES INFECTIONS SEXUELLEMENT TRANSMISSIBLES</option>
+            <option "619">PCRME - DIAGNOSTIC MOLÉCULAIRE DES MÉNINGITES ET ENCÉPHALITES</option>
+            <option "620">PCRPNEUM - DIAGNOSTIC MOLÉCULAIRE DES PNEUMOPATHIES</option>
+            <option "388">PCRRP - 
+            DIAGNOSTIC MOLÉCULAIRE DES INFECTIONS RESPIRATOIRES</option>
+            <option "567">PCU - PHENYLCETONURIE</option>
+            <option "92">PDF - D-DIMERES (PRODUITS DE DÉGRADATION DE LA FIBRINE)</option>
+            <option "106">PDP - 
+            EXAMEN CYTO-BACTÉRIOLOGIQUE D'UN PDP</option>
+            <option "189">PDP_CULT - CULTURES</option>
+            <option "565">PERF - EXPRESSION DE LA PERFORINE</option>
+            <option "659">PHANER - EXAMEN MYCOLOGIQUE D’UN PRELEVEMENT DE PEAU OU DES PHANERES</option>
+            <option "226">PLASMOD - RECHERCHE DE PLASMODIUM</option>
+            <option "403">PNEUMOC - 
+            RECHERCHE DE L' ANTIGENE DU PNEUMOCOQUE</option>
+            <option "434">POC - </option>
+            <option "102">PONC - 
+            EXAMEN BACTERIOLOGIQUE &nbsp;D'UN LIQUIDE DE PONCTION</option>
+            <option "486">PONC_AGSOL - ANTIGENES SOLUBLES</option>
+            <option "182">PONC_CULTURE - CULTURES</option>
+            <option "488">PONC_GRAM - </option>
+            <option "487">PONC_LEUC - FORMULE LEUCOCYTAIRE</option>
+            <option "484">PONC_MACRO - EXAMEN MACROSCOPIQUE</option>
+            <option "485">PONC_MICRO - CYTOLOGIE</option>
+            <option "510">PORT - &lt;br&gt;</option>
+            <option "433">POS - </option>
+            <option "432">PPO - </option>
+            <option "474">PRSPB - 
+            PROTÉINES SPÉCIFIQUES</option>
+            <option "472">PRSPE - 
+            IMMUNOCHIMIE</option>
+            <option "275">PS - DOSAGE FONCTIONNEL DE LA PROTEINE S</option>
+            <option "109">PU - 
+            EXAMEN CYTO-BACTÉRIOLOGIQUE D'UN PRÉLÈVEMENT URÉTHRAL</option>
+            <option "191">PU_CULT - CULTURES</option>
+            <option "478">PUMACRO - EXAMEN MACROSCOPIQUE</option>
+            <option "479">PU_MICRO - EXAMEN MICROSCOPIQUE</option>
+            <option "110">PUS - 
+            EXAMEN CYTO-BACTÉRIOLOGIQUE D'UN PRÉLÈVEMENT DE PUS</option>
+            <option "192">PUS_CULT - CULTURES</option>
+            <option "492">PUS_MACRO - EXAMEN MACROSCOPIQUE</option>
+            <option "493">PUS_MICRO - EXAMEN MICROSCOPIQUE</option>
+            <option "108">PV - 
+            EXAMEN CYTO-BACTÉRIOLOGIQUE D'UN PRÉLÈVEMENT VAGINAL</option>
+            <option "190">PV_CULT - CULTURES</option>
+            <option "440">PVMACRO - EXAMEN MACROSCOPIQUE</option>
+            <option "441">PVMICRO - EXAMEN MICROSCOPIQUE</option>
+            <option "404">QUAN - QUANTIFERON</option>
+            <option "96">RAI - RECHERCHE DES AGGLUTININES IRRÉGULIÈRES</option>
+            <option "99">RAI4 - RECHERCHE DES AGGLUTININES IRRÉGULIÈRES</option>
+            <option "98">RAID - TITRAGE DES AGGLUTININES IRRÉGULIÈRES</option>
+            <option "97">RAIT - TYPAGE DES AGGLUTININES IRRÉGULIÈRES</option>
+            <option "377">RCMVU - RECHERCHE DE&nbsp;CYTOMÉGALOVIRUS&nbsp;DANS LES URINES (Culture)</option>
+            <option "495">RECHV - RECHERCHE VIROLOGIQUE</option>
+            <option "500">REPRO - </option>
+            <option "409">RESCAR - 
+            RESULTATS</option>
+            <option "558">RESCARC - RESULTATS</option>
+            <option "561">RESFISH - RESULTATS</option>
+            <option "586">RESFISHPN - 
+            RESULTAT</option>
+            <option "215">RETI - RETICULOCYTES</option>
+            <option "431">RG - RESISTANCE GLOBULAIRE</option>
+            <option "240">Richesse en mégacaryocytes - </option>
+            <option "232">Richesse M  - RICHESSE MÉDULLAIRE</option>
+            <option "239">Richessse de la moelle - </option>
+            <option "222">RLEISH - RECHERCHE DE LEISHMANIES</option>
+            <option "398">ROBILHA - RECHERCHE DES OEUFS DE BILHARZIOSE</option>
+            <option "167">R PARA - RECHERCHE DE PARASITES</option>
+            <option "36">RUB2 - RUBÉOLE IGG (2ÈME DÉTERMINATION), AC ANTI- RUBÉOLE TYPE IGG</option>
+            <option "37">RUB3 - RUBÉOLE IGG (DÉTERMINATION QUELCONQUE)</option>
+            <option "310">RUBAVI - AVIDITÉ DES IgG ANTI-RUBEOLE</option>
+            <option "35">RUBG - SÉROLOGIE&nbsp;DE LA RUBÉOLE</option>
+            <option "207">RUBM - AC ANTI RUBÉOLE TYPE IGM</option>
+            <option "370">SAMI - SÉROLOGIE DE L'AMIBIASE</option>
+            <option "132">SANG1 - RECHERCHE DE SANG DANS LES SELLES J1</option>
+            <option "133">SANG2 - RECHERCHE DE SANG DANS LES SELLES J2</option>
+            <option "134">SANG3 - RECHERCHE DE SANG DANS LES SELLES&nbsp;</option>
+            <option "131">SANGj3 - RECHERCHE DE SANG DANS LES SELLES J3</option>
+            <option "227">SANGU - 
+            RECHERCHE DE SANG DANS LES URINES</option>
+            <option "76">SCHLAT - SÉROLOGIE DE CHLAMYDIAE</option>
+            <option "161">SCOTDR - SCOTH TEST DERMIQUE</option>
+            <option "115">SEDIM - SÉDIMENT URINAIRE</option>
+            <option "428">SELLES - EXAMEN DES SELLES</option>
+            <option "638">SERCo - SEROLOGIE</option>
+            <option "444">SERO - 
+            SÉROLOGIE&nbsp;INFECTIEUSE</option>
+            <option "465">SEROB - &lt;br&gt;</option>
+            <option "467">SEROP - &lt;br&gt;</option>
+            <option "464">SEROV - &lt;br&gt;</option>
+            <option "78">SMYCO - SÉROLOGIE DES MYCOPLASMES</option>
+            <option "136">SP - 
+            SPERMOGRAMME</option>
+            <option "612">SPC - SPERMOCYTOGRAMME</option>
+            <option "285">SP_CONC - </option>
+            <option "163">SPE - 
+            EXAMENS SPECIALISES</option>
+            <option "537">SPE_MICRO - EXAMEN MICROSCOPIQUE</option>
+            <option "450">SPER_AGG - AGGLUTINATION ET AGGREGATION</option>
+            <option "451">SPER_AUT - CYTOLOGIE</option>
+            <option "454">SPER_FLAG - ANOMALIE DU FLAGELLE</option>
+            <option "455">SPER_IAM - &lt;br&gt;</option>
+            <option "539">SPERM_AUT - AUTRE CELLULES</option>
+            <option "456">SPER_MIG - TEST DE MIGRATION ET SELECTION</option>
+            <option "538">SPERM_NUM - NUMÉRATION DES SPERMATOZOÏDES</option>
+            <option "116">SPERMO - 
+            EXAMEN CYTO-BACTÉRIOLOGIQUE DU SPERME</option>
+            <option "197">SPERMO_CULT - CULTURES</option>
+            <option "499">SPERMO_ED - EXAMEN DIRECT</option>
+            <option "498">SPERMO_MACRO - EXAMEN MACROSCOPIQUE</option>
+            <option "449">SPER_NUM - NUMÉRATION DES SPERMATOZOÏDES</option>
+            <option "453">SPER_PI - ANOMALIE DE LA PIECE INTERMEDIAIRE</option>
+            <option "452">SPER_TETE - ANOMALIE DE LA TETE</option>
+            <option "284">SP_FORM - MORPHOLOGIE</option>
+            <option "400">SPL - 
+            I. SOUS-POPULATIONS LYMPHOCYTAIRES</option>
+            <option "281">SP_MACRO - PROPRIETES PHYSIQUES</option>
+            <option "282">SP_MICRO - EXAMEN MICROSCOPIQUE</option>
+            <option "286">SP_MOBI_1H - MOBILITÉ APRÈS 1 HEURE</option>
+            <option "287">SP_MOBI_4H - MOBILITÉ APRÈS 4 HEURE</option>
+            <option "283">SP_VITA - </option>
+            <option "24">SYNI - TEST AU SYNACTHÈNE IMMÉDIAT</option>
+            <option "26">SYNIP - TEST AU SYNACTHÈNE IMMÉDIAT PROGESTÉRONE</option>
+            <option "25">SYNR - TEST AU SYNACTHÈNE RETARD</option>
+            <option "657">SYPHILIS - SÉROLOGIE SYPHILITIQUE</option>
+            <option "658">SYPHILIS - SÉROLOGIE SYPHILITIQUE</option>
+            <option "89">TCA - TEMPS DE CÉPHALINE ACTIVE</option>
+            <option "27">TCORT - TEST À L'H.G.I</option>
+            <option "397">Test au DHR - EXPLORATION DE L'EXPLOSION OXYDATIVE DES PNN</option>
+            <option "7">TESTGL - TEST AU GLUCAGON (GLYCÉMIE-GH)</option>
+            <option "9">TESTGP - TEST AU GLUCAGON PROPANOLOL</option>
+            <option "6">TESTIN - TEST À LA L'INSULINE(GLYCÉMIE-GH)</option>
+            <option "614">TESTINS - TEST À LA L'INSULINE</option>
+            <option "21">TESTLH - TEST À LA LH-RH</option>
+            <option "20">TESTRH - TEST À LA TRH (TSH 3ÈME G)</option>
+            <option "23">TESTSTH - TEST DE STIMULATION DE L'HORMONE DE CROISSANCE</option>
+            <option "91">TH - TEMPS DE HOWELL</option>
+            <option "477">THYR - BILAN THYROÏDIEN</option>
+            <option "40">TOXAVI - AVIDITÉ DES IgG ANTI-TOXOPLASMOSE</option>
+            <option "391">TOXIN - RECHERCHE TOXINES A ET B CLOSTRIDIUM DIFFICILE</option>
+            <option "42">TOXO2 - TOXO IGG (2 ÈME DÉTERMINATION)</option>
+            <option "43">TOXO3 - TOXO IGG (DÉTERMINATION QUELCONQUE)</option>
+            <option "41">TOXOG - SÉROLOGIE DE LA TOXOPLASMOSE</option>
+            <option "39">TOXOM - SÉROLOGIE DE LA TOXOPLASMOSE (IG M)</option>
+            <option "90">TP - TAUX DE PROTHROMBINE</option>
+            <option "578">TPHA - TEST TREPONEMIQUE (TPHA QUALITATIF)</option>
+            <option "277">TPHA - TPHA</option>
+            <option "22">TRHPRL - TEST À LA TRH (PROLACTINE)</option>
+            <option "594">TTL - TEST DE PROLIFÉRATION LYMPHOCYTAIRE</option>
+            <option "28">TUM - 
+            MARQUEURS TUMORAUX</option>
+            <option "543">TUM - TUMOROGRAMME</option>
+            <option "491">TYPHLA - MARQUEURS D’HISTOCOMPATIBILITÉ&nbsp;</option>
+            <option "267">TYPHPV - RECHERCHE ET TYPAGE HPV</option>
+            <option "589">VACCIN - SÉROLOGIES POST-VACCINALES</option>
+            <option "463">VARI - SÉROLOGIE DE LA VARICELLE</option>
+            <option "278">VDRL - VDRL</option>
+            <option "579">VDRLQ - VDRL QUANTITATIF</option>
+            <option "483">VITA - 
+            DOSAGE DES VITAMINES</option>
+            <option "86">VS - VITESSE DE SÉDIMENTATION </option>
+            <option "111">VULVE - 
+            EXAMEN CYTO-BACTÉRIOLOGIQUE D'UN PRÉLÈVEMENT VULVAIRE</option>
+            <option "193">VULVE_CULT - CULTURES</option>
+            <option "511">VULVE_MACRO - EXAMEN MACROSCOPIQUE</option>
+            <option "512">VULV_MICRO - EXAMEN MICROSCOPIQUE</option>
+            <option "50">WIDAL - RÉACTION DE WIDAL &amp;&nbsp;FÉLIX</option>
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Type échantillon:</label>
+          <select class="form-select" name="type_echantillon">
+                  <option "-1">&lt;&lt; Non défini &gt;&gt;</option>
+									<option "42">Aérateur Trans-Tympanique</option>
+                  <option "84">Air expiré</option>
+                  <option "20">ASP</option>
+                  <option "43">Aspiration</option>
+                  <option "44">Aspiration Glaire Cervicale</option>
+                  <option "45">Aspiration Nasopharyngée</option>
+                  <option "38">ATB</option>
+                  <option "46">Autre (À Préciser)</option>
+                  <option "47">Bain De Dialyse</option>
+                  <option "49">Bile</option>
+                  <option "48">Biopsie Echoguidée</option>
+                  <option "50">Biopsie Radioguidée</option>
+                  <option "51">Biopsie Scannoguidée</option>
+                  <option "52">Biopsie Stéréotaxique</option>
+                  <option "55">Broche</option>
+                  <option "54">Brossage Bronchique</option>
+                  <option "62">Calcul Autre (À Préciser)</option>
+                  <option "9">Calcul urinaire</option>
+                  <option "63">Canule  De Trachéotomie </option>
+                  <option "56">Cathéter Artériel</option>
+                  <option "57">Cathéter Bronchique</option>
+                  <option "58">Cathéter Central</option>
+                  <option "59">Cathéter De Dialyse</option>
+                  <option "61">Cathéter Fémoral</option>
+                  <option "60">Cathéter Péridural</option>
+                  <option "64">Cathéter Veineux</option>
+                  <option "65">Cheveux</option>
+                  <option "66">Cheveux Et Squames</option>
+                  <option "14">Crachats</option>
+                  <option "53">Cytaphérèse</option>
+                  <option "11">Divers</option>
+                  <option "12">Divers2</option>
+                  <option "41">Ecouvillon anal</option>
+                  <option "40">Ecouvillon gorge</option>
+                  <option "39">Ecouvillon nasal</option>
+                  <option "72">Ecouvillon Rectal</option>
+                  <option "37">FGB</option>
+                  <option "17">LA</option>
+                  <option "4">LB</option>
+                  <option "10">LCR</option>
+                  <option "71">Liq. amniotique</option>
+                  <option "67">Liquide De Lavage Broncho alvéolaire</option>
+                  <option "16">LP</option>
+                  <option "18">L.pleural</option>
+                  <option "13">Moelle</option>
+                  <option "5">(Plasma)</option>
+                  <option "77">Plasma congelé</option>
+                  <option "25">P. local</option>
+                  <option "26">P. local J2</option>
+                  <option "19">Prélèvement Distal Protégé</option>
+                  <option "86">Prélèvement endocervical</option>
+                  <option "68">Produit D'Expectoration</option>
+                  <option "69">Produit D'Expectoration Induite</option>
+                  <option "22">PU</option>
+                  <option "23">PUS</option>
+                  <option "21">PV</option>
+                  <option "24">P. Vulvaire</option>
+                  <option "15">Sang artériel</option>
+                  <option "83">Sang congelé</option>
+                  <option "78">Sang ou Poche</option>
+                  <option "70">Sang séché</option>
+                  <option "79">Sang + Sérum</option>
+                  <option "3">(Sang Total)</option>
+                  <option "85">Sang total IGRA</option>
+                  <option "32">Sang Total J1</option>
+                  <option "33">Sang Total J2</option>
+                  <option "34">Sang Total J3</option>
+                  <option "27">Sédiment urinaire</option>
+                  <option "2">Selles</option>
+                  <option "29">Selles J1</option>
+                  <option "30">Selles J2</option>
+                  <option "31">Selles J3</option>
+                  <option "1">(Sérum)</option>
+                  <option "76">Sérum congelé</option>
+                  <option "35">Sérum J2</option>
+                  <option "36">Sérum J3</option>
+                  <option "75">Sérum + Selles</option>
+                  <option "28">Sperme</option>
+                  <option "74">Tissu</option>
+                  <option "73">Tissu tumoral</option>
+                  <option "6">Urines</option>
+                  <option "8">Urines 12 h</option>
+                  <option "7">Urines 24 h</option>
+                  <option "80">Urines Mi-jet</option>
+                  <option "81">Urines Sondage simple</option>
+                  <option "82">Urines sondes à demeure</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Type contenant:</label>
+          <select class="form-select" name="type_contenant">
+
+                  <option >&lt;&lt; Non défini &gt;&gt;</option>
+									<option ">ATB</option>
+                  <option ">Autres</option>
+                  <option ">Bloc de paraffine</option>
+                  <option >Bocal</option>
+                  <option ">Bocal acidifié</option>
+                  <option >Bocal J1</option>
+                  <option >Bocal J2</option>
+                  <option >Bocal J3</option>
+                  <option ">(Citraté)</option>
+                  <option ">Ecouvillon</option>
+                  <option ">EDTA post-greffe</option>
+                  <option ">EDTA pré-greffe</option>
+                  <option ">FGB</option>
+                  <option ">Flacon 2L</option>
+                  <option >Flacon stérile</option>
+                  <option ">Flacon stérile 2</option>
+                  <option ">(Fluore)</option>
+                  <option ">Formol</option>
+                  <option ">Hémoculture</option>
+                  <option ">Hémoculture aérobie</option>
+                  <option ">Hémoculture anaérobie</option>
+                  <option ">Kit T21</option>
+                  <option ">Lame</option>
+                  <option ">Mil. de transport spécifique</option>
+                  <option ">Milieu de transport</option>
+                  <option ">Papier buvard</option>
+                  <option ">PAXgen</option>
+                  <option ">Poche</option>
+                  <option ">Post Prandial</option>
+                  <option ">Sachet respiratoire</option>
+                  <option ">Scotch test</option>
+                  <option ">Seringue Spéciale</option>
+                  <option ">T0</option>
+                  <option ">T120</option>
+                  <option ">T-15</option>
+                  <option ">T15</option>
+                  <option ">T150</option>
+                  <option ">T180</option>
+                  <option ">T-30</option>
+                  <option ">T30</option>
+                  <option ">T45</option>
+                  <option ">T60</option>
+                  <option ">T90</option>
+                  <option ">Tube ACD</option>
+                  <option ">Tube Citraté 3,8</option>
+                  <option ">Tube citraté 4,5</option>
+                  <option ">Tube citraté Immuno</option>
+                  <option ">Tube citraté VS</option>
+                  <option ">(Tube EDTA)</option>
+                  <option ">Tube EDTA 2</option>
+                  <option ">Tube EDTA Aprotinine</option>
+                  <option ">Tube EDTA BM</option>
+                  <option ">Tube EDTA CMF</option>
+                  <option ">Tube EDTA Imm</option>
+                  <option ">Tube Gris</option>
+                  <option ">Tube Gris 120mn</option>
+                  <option ">Tube Gris 30mn</option>
+                  <option ">Tube Gris 60mn</option>
+                  <option ">Tube Gris 90mn</option>
+                  <option ">Tube héparine</option>
+                  <option ">(Tube Héparine)</option>
+                  <option ">Tube Héparine 2</option>
+                  <option ">Tube héparine 3</option>
+                  <option ">Tube héparine Cerba/Biomnis</option>
+                  <option ">Tube héparine CMF</option>
+                  <option ">Tube héparine CYTOG</option>
+                  <option ">Tube héparine IGRA (4mL)</option>
+                  <option ">(Tube sec)</option>
+                  <option ">Tube sec 37°C</option>
+                  <option ">Tube sec avec gel</option>
+                  <option >tube sec Bioch</option>
+                  <option ">Tube sec Bioch2</option>
+                  <option ">Tube sec Cerba/Biomnis</option>
+                  <option ">Tube sec Imm2</option>
+                  <option ">Tube sec Immuno</option>
+                  <option ">Tube sec + tube EDTA</option>
+                  <option ">tubes QUANTIFERON</option>
+                  <option >Tube stérile J1</option>
+                  <option >Tube stérile J2</option>
+                  <option >Tube stérile J3</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-success">Run automation</button>
+    </form>
+
+    {% if log %}
+      <div class="log">{{ log }}</div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  function addSubtestCard(name='', type='Text') {
+    const container = document.getElementById('subtests-container');
+    const div = document.createElement('div');
+    div.className = 'subtest-card';
+    div.innerHTML = `
+      <input type='text' class='form-control' name='subtest_name' placeholder='Subtest name' name}' required>
+      <select class='form-select' name='subtest_type'>
+        <option${type==='Texte'?' selected':''}>Texte</option>
+        <option${type==='Nombre'?' selected':''}>Nombre</option>
+      </select>
+      <button type='button' class='remove-btn' onclick='this.parentElement.remove()'>Remove</button>
+    `;
+    container.appendChild(div);
+  }
+  addSubtestCard();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
